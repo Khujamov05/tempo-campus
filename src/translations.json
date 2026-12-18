@@ -1494,5 +1494,449 @@
   "Направления УрГУ": [
     "UrDU ta’lim yo‘nalishlari",
     "UrDU programmes"
+  ],
+  "1 кредит = {hours} ч, 1 пара = 2 академических часа": [
+    "1 kredit = {hours} soat, 1 juftlik = 2 akademik soat",
+    "1 credit = {hours} h, 1 class period = 2 academic hours"
+  ],
+  "{count} ПК": [
+    "{count} ta kompyuter",
+    "{count} PCs"
+  ],
+  "{free} свободных · {swaps} обменов": [
+    "{free} ta bo‘sh · {swaps} ta almashtirish",
+    "{free} free · {swaps} swaps"
+  ],
+  "{odd} / {even} (нечёт./чёт.)": [
+    "{odd} / {even} (toq/juft)",
+    "{odd} / {even} (odd/even)"
+  ],
+  "{type}: по плану {plan} ч, по расписанию выйдет {actual} ч": [
+    "{type}: rejada {plan} soat, jadvalda {actual} soat chiqadi",
+    "{type}: {plan} h planned, the timetable gives {actual} h"
+  ],
+  "½ — через неделю": [
+    "½ — haftada bir marta (oralab)",
+    "½ — every other week"
+  ],
+  "Аудиторных ч": [
+    "Auditoriya soati",
+    "Contact hours"
+  ],
+  "Аудиторных часов ({auditory}) больше, чем даёт {credits} кредитов ({total} ч)": [
+    "Auditoriya soatlari ({auditory}) {credits} kreditdan ({total} soat) ko‘p",
+    "Contact hours ({auditory}) exceed what {credits} credits allow ({total} h)"
+  ],
+  "Без ограничения": [
+    "Cheklovsiz",
+    "No limit"
+  ],
+  "Будет заменено прежних занятий: {count}": [
+    "Almashtiriladigan avvalgi darslar: {count}",
+    "Previous lessons to be replaced: {count}"
+  ],
+  "Ваши предметы по учебному плану и пары, уже поставленные в расписание.": [
+    "O‘quv rejadagi fanlaringiz va jadvalga qo‘yilgan juftliklar.",
+    "Your subjects in the curriculum and the classes already in the timetable."
+  ],
+  "Ведёт": [
+    "Olib boradi",
+    "Taught by"
+  ],
+  "Все подходящие аудитории заняты": [
+    "Barcha mos auditoriyalar band",
+    "All suitable rooms are taken"
+  ],
+  "Все подходящие аудитории заняты в свободное время группы": [
+    "Guruh bo‘sh vaqtida barcha mos auditoriyalar band",
+    "All suitable rooms are taken when the group is free"
+  ],
+  "Всего {total} ч: аудиторных {auditory} ч, самостоятельная работа {self} ч": [
+    "Jami {total} soat: auditoriya {auditory} soat, mustaqil ish {self} soat",
+    "Total {total} h: contact {auditory} h, self-study {self} h"
+  ],
+  "Выберите хотя бы одну группу": [
+    "Kamida bitta guruhni tanlang",
+    "Select at least one group"
+  ],
+  "Генерация расписания": [
+    "Jadvalni yaratish",
+    "Timetable generation"
+  ],
+  "Группа {group}: {count} пар в неделю при лимите {limit}": [
+    "{group} guruhi: haftasiga {count} juftlik, chegara {limit}",
+    "Group {group}: {count} classes a week, limit {limit}"
+  ],
+  "Группа {name}": [
+    "{name} guruhi",
+    "Group {name}"
+  ],
+  "Группа занята: {subject}": [
+    "Guruh band: {subject}",
+    "The group is busy: {subject}"
+  ],
+  "Группы и недельная нагрузка": [
+    "Guruhlar va haftalik yuklama",
+    "Groups and weekly load"
+  ],
+  "Для вас пока нет строк учебного плана.": [
+    "Siz uchun hozircha o‘quv reja qatorlari yo‘q.",
+    "There are no curriculum rows for you yet."
+  ],
+  "Для кого": [
+    "Kim uchun",
+    "For"
+  ],
+  "Добавить строку": [
+    "Qator qo‘shish",
+    "Add row"
+  ],
+  "Доступность преподавателей": [
+    "O‘qituvchilarning bandligi",
+    "Teacher availability"
+  ],
+  "Закрепить: генератор не будет переставлять эту пару": [
+    "Mahkamlash: generator bu juftlikni ko‘chirmaydi",
+    "Lock: the generator will not move this class"
+  ],
+  "Заменить ручные занятия этих групп": [
+    "Bu guruhlarning qo‘lda kiritilgan darslarini almashtirish",
+    "Replace manually added lessons of these groups"
+  ],
+  "Занятие перенесено": [
+    "Dars ko‘chirildi",
+    "Lesson moved"
+  ],
+  "Заполните паспорта аудиторий: без них генерация невозможна": [
+    "Auditoriya pasportlarini to‘ldiring: ularsiz jadval yaratib bo‘lmaydi",
+    "Fill in the room details: generation is impossible without them"
+  ],
+  "Заполните учебный план, размеры групп и доступность преподавателей — генератор составит расписание всего направления.": [
+    "O‘quv reja, guruhlar soni va o‘qituvchilar bandligini kiriting — generator butun yo‘nalish jadvalini tuzadi.",
+    "Fill in the curriculum, group sizes and teacher availability — the generator will build the timetable for the whole programme."
+  ],
+  "Изменить": [
+    "O‘zgartirish",
+    "Edit"
+  ],
+  "КРЕДИТЫ · ЧАСЫ · ПАРЫ": [
+    "KREDITLAR · SOATLAR · JUFTLIKLAR",
+    "CREDITS · HOURS · CLASSES"
+  ],
+  "Кредиты": [
+    "Kreditlar",
+    "Credits"
+  ],
+  "Курс": [
+    "Kurs",
+    "Year"
+  ],
+  "Л": [
+    "M",
+    "L"
+  ],
+  "Лаб": [
+    "Lab",
+    "Lab"
+  ],
+  "Максимум пар в день": [
+    "Kuniga ko‘pi bilan juftlik",
+    "Max classes per day"
+  ],
+  "Максимум пар в неделю": [
+    "Haftasiga ko‘pi bilan juftlik",
+    "Max classes per week"
+  ],
+  "Можно поменять местами с: {subject}": [
+    "O‘rnini almashtirish mumkin: {subject}",
+    "Can swap with: {subject}"
+  ],
+  "Мои предметы по плану": [
+    "Rejadagi fanlarim",
+    "My curriculum subjects"
+  ],
+  "Моя нагрузка": [
+    "Mening yuklamam",
+    "My workload"
+  ],
+  "Моя недельная нагрузка": [
+    "Mening haftalik yuklamam",
+    "My weekly workload"
+  ],
+  "Нагрузка преподавателей": [
+    "O‘qituvchilar yuklamasi",
+    "Teacher workload"
+  ],
+  "Направление": [
+    "Yo‘nalish",
+    "Programme"
+  ],
+  "Направление: {name}": [
+    "Yo‘nalish: {name}",
+    "Programme: {name}"
+  ],
+  "Не больше пар в день": [
+    "Kuniga ko‘pi bilan",
+    "At most per day"
+  ],
+  "Не удалось поставить": [
+    "Qo‘yib bo‘lmadi",
+    "Could not place"
+  ],
+  "Не указан размер группы {group}: аудитории подбираются без учёта мест": [
+    "{group} guruhi soni ko‘rsatilmagan: auditoriyalar o‘rindiqlar hisobga olinmasdan tanlanadi",
+    "Group {group} has no size: rooms are chosen without checking seats"
+  ],
+  "Не указаны аудиторные часы": [
+    "Auditoriya soatlari ko‘rsatilmagan",
+    "No contact hours specified"
+  ],
+  "Недель занятий": [
+    "Dars haftalari",
+    "Teaching weeks"
+  ],
+  "Нет аудитории под требования занятия": [
+    "Dars talablariga mos auditoriya yo‘q",
+    "No room meets the lesson requirements"
+  ],
+  "Нет аудитории под требования: {seats} мест, компьютеров {computers}": [
+    "Talabga mos auditoriya yo‘q: {seats} o‘rin, {computers} kompyuter",
+    "No room meets the requirements: {seats} seats, {computers} computers"
+  ],
+  "Нет аудитории под требования: {seats} мест, компьютеров {computers}, нужен экран": [
+    "Talabga mos auditoriya yo‘q: {seats} o‘rin, {computers} kompyuter, ekran kerak",
+    "No room meets the requirements: {seats} seats, {computers} computers, screen needed"
+  ],
+  "Нет общего свободного времени у группы, преподавателя и подходящей аудитории": [
+    "Guruh, o‘qituvchi va mos auditoriyaning umumiy bo‘sh vaqti yo‘q",
+    "The group, teacher and a suitable room have no free time in common"
+  ],
+  "Новая строка учебного плана": [
+    "O‘quv rejaning yangi qatori",
+    "New curriculum row"
+  ],
+  "Нормы": [
+    "Me’yorlar",
+    "Rules"
+  ],
+  "Отметьте пары, когда преподаватель не может вести занятия.": [
+    "O‘qituvchi dars o‘ta olmaydigan juftliklarni belgilang.",
+    "Mark the periods when the teacher cannot teach."
+  ],
+  "П": [
+    "A",
+    "P"
+  ],
+  "Пар в неделю": [
+    "Haftalik juftliklar",
+    "Classes per week"
+  ],
+  "Пар в неделю по плану": [
+    "Reja bo‘yicha haftalik juftliklar",
+    "Planned classes per week"
+  ],
+  "Пар в расписании": [
+    "Jadvaldagi juftliklar",
+    "Classes in timetable"
+  ],
+  "Пары поменялись местами": [
+    "Juftliklar o‘rin almashdi",
+    "Classes swapped"
+  ],
+  "Перенести сюда": [
+    "Shu yerga ko‘chirish",
+    "Move here"
+  ],
+  "Подсказки переноса": [
+    "Ko‘chirish bo‘yicha maslahatlar",
+    "Move suggestions"
+  ],
+  "Поменять местами": [
+    "O‘rnini almashtirish",
+    "Swap"
+  ],
+  "Порядок: сначала потоковые лекции, затем лабораторные в компьютерных классах, затем практика и семинары. Закреплённые пары и занятия других групп остаются на местах.": [
+    "Tartib: avval oqim ma’ruzalari, keyin kompyuter sinflaridagi laboratoriyalar, so‘ng amaliyot va seminarlar. Mahkamlangan juftliklar va boshqa guruhlar darslari joyida qoladi.",
+    "Order: shared lectures first, then labs in computer rooms, then practicals and seminars. Locked classes and other groups’ lessons stay in place."
+  ],
+  "Поставлено": [
+    "Qo‘yilgan",
+    "Placed"
+  ],
+  "Поток": [
+    "Oqim",
+    "Stream"
+  ],
+  "Поток: группы слушают лекции вместе": [
+    "Oqim: guruhlar ma’ruzani birga tinglaydi",
+    "Stream: groups attend lectures together"
+  ],
+  "Преподаватель занят: {subject}, {group}": [
+    "O‘qituvchi band: {subject}, {group}",
+    "The teacher is busy: {subject}, {group}"
+  ],
+  "Преподаватель недоступен в это время": [
+    "O‘qituvchi bu vaqtda band",
+    "The teacher is unavailable at this time"
+  ],
+  "Расписание сгенерировано. Проверьте его и опубликуйте.": [
+    "Jadval yaratildi. Tekshirib, e’lon qiling.",
+    "Timetable generated. Review it and publish."
+  ],
+  "С": [
+    "S",
+    "S"
+  ],
+  "Свободные подходящие аудитории в это же время": [
+    "Shu vaqtdagi bo‘sh mos auditoriyalar",
+    "Free suitable rooms at the same time"
+  ],
+  "Сгенерировать": [
+    "Yaratish",
+    "Generate"
+  ],
+  "Сейчас здесь": [
+    "Hozir shu yerda",
+    "Currently here"
+  ],
+  "Семестр": [
+    "Semestr",
+    "Semester"
+  ],
+  "Строка учебного плана": [
+    "O‘quv reja qatori",
+    "Curriculum row"
+  ],
+  "Студентов": [
+    "Talabalar",
+    "Students"
+  ],
+  "Суббота отключена в нормах": [
+    "Shanba me’yorlarda o‘chirilgan",
+    "Saturday is turned off in the rules"
+  ],
+  "Суббота — учебный день": [
+    "Shanba — o‘quv kuni",
+    "Saturday is a teaching day"
+  ],
+  "Трудный предмет: ставить на первые пары": [
+    "Murakkab fan: birinchi juftliklarga qo‘yish",
+    "Demanding subject: schedule in early periods"
+  ],
+  "У группы исчерпан лимит пар в неделю": [
+    "Guruhning haftalik juftliklar chegarasi tugagan",
+    "The group has reached its weekly class limit"
+  ],
+  "У группы уже {count} пар в этот день": [
+    "Guruhda bu kuni allaqachon {count} ta juftlik bor",
+    "The group already has {count} classes that day"
+  ],
+  "У преподавателя достигнут дневной лимит пар": [
+    "O‘qituvchining kunlik chegarasi to‘lgan",
+    "The teacher has reached the daily limit"
+  ],
+  "Удалить": [
+    "O‘chirish",
+    "Delete"
+  ],
+  "Учебный план": [
+    "O‘quv reja",
+    "Curriculum"
+  ],
+  "Учебный план и генерация": [
+    "O‘quv reja va jadval yaratish",
+    "Curriculum and generation"
+  ],
+  "Учебный план пуст. Добавьте предметы с кредитами и часами — по ним строится расписание.": [
+    "O‘quv reja bo‘sh. Kredit va soatlari bilan fanlarni qo‘shing — jadval shular asosida tuziladi.",
+    "The curriculum is empty. Add subjects with credits and hours — the timetable is built from them."
+  ],
+  "Часов в 1 кредите": [
+    "1 kreditdagi soatlar",
+    "Hours per credit"
+  ],
+  "Часов за семестр": [
+    "Semestrdagi soatlar",
+    "Hours per semester"
+  ],
+  "занято": [
+    "band",
+    "taken"
+  ],
+  "из учебного плана": [
+    "o‘quv rejadan",
+    "from curriculum"
+  ],
+  "лучше всего": [
+    "eng yaxshi",
+    "best"
+  ],
+  "не поместилось": [
+    "joylashmadi",
+    "not placed"
+  ],
+  "нед.": [
+    "hafta",
+    "wk"
+  ],
+  "обмен": [
+    "almashtirish",
+    "swap"
+  ],
+  "окон у групп · поздних пар: {late} · в субботу: {saturday}": [
+    "guruhlarda bo‘shliq · kech juftliklar: {late} · shanbada: {saturday}",
+    "gaps for groups · late classes: {late} · on Saturday: {saturday}"
+  ],
+  "пар поставлено": [
+    "juftlik qo‘yildi",
+    "classes placed"
+  ],
+  "свободно": [
+    "bo‘sh",
+    "free"
+  ],
+  "утренние пары": [
+    "ertalabki juftliklar",
+    "early periods"
+  ],
+  "Проверьте нормы учебного плана": [
+    "O‘quv reja me’yorlarini tekshiring",
+    "Check the curriculum rules"
+  ],
+  "Проверьте учебный план": [
+    "O‘quv rejani tekshiring",
+    "Check the curriculum"
+  ],
+  "Как в предмете": [
+    "Fandagidek",
+    "As in subject"
+  ],
+  "Свободно в этот день для группы, преподавателя и аудитории:": [
+    "Shu kuni guruh, o‘qituvchi va auditoriya uchun bo‘sh:",
+    "Free that day for the group, teacher and a room:"
+  ],
+  "Свободных пар нет — выберите другую дату.": [
+    "Bo‘sh juftlik yo‘q — boshqa sanani tanlang.",
+    "No free periods — choose another date."
+  ],
+  "нечёт.": [
+    "toq",
+    "odd"
+  ],
+  "чёт.": [
+    "juft",
+    "even"
+  ],
+  "Закреплено": [
+    "Mahkamlangan",
+    "Locked"
+  ],
+  "Предложить перенос или отмену": [
+    "Ko‘chirish yoki bekor qilishni taklif qilish",
+    "Propose a move or cancellation"
+  ],
+  "Удалить строку учебного плана? Уже поставленные пары останутся в расписании.": [
+    "O‘quv reja qatori o‘chirilsinmi? Jadvalga qo‘yilgan juftliklar qoladi.",
+    "Delete this curriculum row? Classes already in the timetable will stay."
   ]
 }
