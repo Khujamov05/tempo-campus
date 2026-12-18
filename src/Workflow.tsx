@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Clock3, AlertCircle, History, Send, X } from 'lucide-react';
 import { supabase } from './supabase';
 import { Modal } from './App';
+import { freeOccurrenceSlots } from './scheduler';
 import { useI18n } from './i18n';
 import type { Profile } from './access';
 import {
@@ -214,6 +215,8 @@ export default function Workflow({
       }
     : undefined;
   const preview = change && validDate(targetDate) ? exceptionConflicts(data, change) : [];
+  const freeSlots =
+    change && !cancelled && validDate(targetDate) ? freeOccurrenceSlots(data, change) : [];
   const shown = requests.filter((r) => filter === 'all' || r.status === filter);
   const chosen = shown.find((r) => r.id === selected) ?? shown[0];
   const conflicts = chosen ? exceptionConflicts(data, chosen.proposal) : [];
@@ -398,6 +401,31 @@ export default function Workflow({
               />
             </label>
           </div>
+          {occurrence && !cancelled && validDate(targetDate) && (
+            <div className="free-slots">
+              <span>{t('Свободно в этот день для группы, преподавателя и аудитории:')}</span>
+              {freeSlots.length ? (
+                freeSlots.map((s) => (
+                  <button
+                    type="button"
+                    key={s.period}
+                    className={`hint-room ${s.period === period && s.room === room.trim() ? 'selected' : ''}`}
+                    onClick={() => {
+                      setPeriod(s.period);
+                      setRoom(s.room);
+                    }}
+                  >
+                    {t('Пара {number}', { number: s.period + 1 })}
+                    <small>
+                      {LESSON_PERIODS[s.period].start} · {s.room}
+                    </small>
+                  </button>
+                ))
+              ) : (
+                <em>{t('Свободных пар нет — выберите другую дату.')}</em>
+              )}
+            </div>
+          )}
           {sourceDate && candidates.length === 0 && (
             <p>{t('На эту дату доступных занятий нет.')}</p>
           )}

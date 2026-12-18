@@ -9,6 +9,10 @@ export interface Teacher {
   department: string;
   short?: string;
   source?: string;
+  /** Занятые слоты в формате "день:пара" (0–5 : 1–6), когда преподаватель недоступен. */
+  unavailable?: string[];
+  /** Не больше стольких пар в день; пусто — без ограничения. */
+  maxPerDay?: number;
 }
 export interface Subject {
   id: string;
@@ -22,14 +26,58 @@ export interface Group {
   id: string;
   name: string;
   description: string;
+  /** Число студентов — нужно, чтобы подобрать аудиторию по вместимости. */
+  size?: number;
+  course?: number;
 }
 export interface Room {
   name: string;
   seats: number;
   computers: number;
   screen: boolean;
+  /** Особое оснащение: «химическая лаборатория», «лингафонный кабинет» и т. п. */
+  features?: string[];
 }
+/** Строка учебного плана: предмет для потока групп на семестр. */
+export interface PlanItem {
+  id: string;
+  subjectId: string;
+  /** Поток: лекции читаются всем группам вместе, остальные занятия — каждой группе отдельно. */
+  groupIds: string[];
+  semester?: number;
+  credits: number;
+  /** Недель аудиторных занятий в семестре. */
+  weeks: number;
+  /** Аудиторные часы за семестр по видам занятий (1 пара = 2 академических часа). */
+  hours: Partial<Record<LessonType, number>>;
+  /** Кто ведёт каждый вид занятий; по умолчанию — преподаватели предмета. */
+  teachers?: Partial<Record<LessonType, string>>;
+  /** Требования к аудитории по видам занятий. */
+  needs?: Partial<
+    Record<LessonType, { computers?: boolean; screen?: boolean; features?: string[] }>
+  >;
+  /** Трудный предмет: генератор старается ставить его на первые пары. */
+  morning?: boolean;
+}
+export interface PlanSettings {
+  hoursPerCredit: number;
+  maxPairsPerWeek: number;
+  maxPairsPerDay: number;
+  /** Учитывать субботу как обычный учебный день. */
+  saturday: boolean;
+}
+export const DEFAULT_SETTINGS: PlanSettings = {
+  hoursPerCredit: 30,
+  maxPairsPerWeek: 15,
+  maxPairsPerDay: 4,
+  saturday: true,
+};
 export interface Lesson {
+  /** Строка учебного плана, из которой создано занятие. */
+  planId?: string;
+  /** Закреплённое занятие генератор не переставляет. */
+  locked?: boolean;
+  features?: string[];
   extraGroups?: string[];
   assistants?: string[];
   seats?: number;
@@ -68,6 +116,8 @@ export interface Data {
   lessons: Lesson[];
   exceptions?: LessonException[];
   rooms?: Room[];
+  plan?: PlanItem[];
+  settings?: PlanSettings;
 }
 export const STORAGE_KEY = 'tempo-campus-v1';
 export const DAYS = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
@@ -361,6 +411,11 @@ const validTime = (value: unknown): value is string =>
   typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 const string = (value: unknown, max = 200): value is string =>
   typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+const optionalStrings = (value: unknown, max: number) =>
+  value === undefined ||
+  (Array.isArray(value) && value.length <= 20 && value.every((v) => string(v, max)));
+const count = (value: unknown, min: number, max: number) =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max;
 export const groupsOf = (l: Lesson) => [l.groupId, ...(l.extraGroups ?? [])];
 export const teachersOf = (l: Lesson, d: Data) =>
   [lessonTeacher(l, d)?.id, ...(l.assistants ?? [])].filter((v): v is string => !!v);
@@ -374,9 +429,19 @@ export const teacherNames = (l: Lesson, d: Data) =>
     .join(', ');
 const intersect = (a: string[], b: string[]) => a.some((id) => b.includes(id));
 export const roomKey = (name: string) => name.trim().toLowerCase();
-export function fits(l: Lesson, r: Room) {
-  return (l.seats ?? 0) <= r.seats && (l.computers ?? 0) <= r.computers && (!l.screen || r.screen);
+export function fits(l: Pick<Lesson, 'seats' | 'computers' | 'screen' | 'features'>, r: Room) {
+  return (
+    (l.seats ?? 0) <= r.seats &&
+    (l.computers ?? 0) <= r.computers &&
+    (!l.screen || r.screen) &&
+    (l.features ?? []).every((f) =>
+      (r.features ?? []).some((x) => x.toLowerCase() === f.toLowerCase()),
+    )
+  );
 }
+export const settingsOf = (data: Data): PlanSettings => ({ ...DEFAULT_SETTINGS, ...data.settings });
+export const periodIndex = (start: string, end: string) =>
+  LESSON_PERIODS.findIndex((p) => p.start === start && p.end === end);
 export function validateLesson(lesson: Lesson, data: Data): string | null {
   if (
     !data.subjects.some((s) => s.id === lesson.subjectId) ||
@@ -422,12 +487,18 @@ export function validateLesson(lesson: Lesson, data: Data): string | null {
     [lesson.seats, lesson.computers].some(
       (n) => n !== undefined && (!Number.isSafeInteger(n) || n < 0),
     ) ||
-    (lesson.screen !== undefined && typeof lesson.screen !== 'boolean')
+    (lesson.screen !== undefined && typeof lesson.screen !== 'boolean') ||
+    !optionalStrings(lesson.features, 60)
   )
     return 'Проверьте требования к аудитории';
+  if (
+    (lesson.locked !== undefined && typeof lesson.locked !== 'boolean') ||
+    (lesson.planId !== undefined && !string(lesson.planId, 100))
+  )
+    return 'Проверьте участников занятия';
   const room = data.rooms?.find((r) => roomKey(r.name) === roomKey(lesson.room));
   if (room && !fits(lesson, room)) return 'Аудитория не соответствует требованиям';
-  if (!room && (lesson.seats || lesson.computers || lesson.screen))
+  if (!room && (lesson.seats || lesson.computers || lesson.screen || lesson.features?.length))
     return 'Заполните паспорт аудитории';
   const collision = data.lessons.find(
     (other) =>
@@ -492,7 +563,28 @@ export function parseData(raw: string): Data {
     )
   )
     return fail();
-  if (data.groups.some((g) => !string(g.name, 60) || !string(g.description, 150))) return fail();
+  if (
+    data.groups.some(
+      (g) =>
+        !string(g.name, 60) ||
+        !string(g.description, 150) ||
+        (g.size !== undefined && !count(g.size, 1, 1000)) ||
+        (g.course !== undefined && !count(g.course, 1, 8)),
+    )
+  )
+    return fail();
+  if (
+    data.teachers.some(
+      (t) =>
+        (t.maxPerDay !== undefined && !count(t.maxPerDay, 1, 6)) ||
+        (t.unavailable !== undefined &&
+          (!Array.isArray(t.unavailable) ||
+            t.unavailable.length > 36 ||
+            t.unavailable.some((x) => typeof x !== 'string' || !/^[0-5]:[1-6]$/.test(x)))),
+    )
+  )
+    return fail();
+  validatePlan(data);
   if (
     data.subjects.some(
       (s) =>
@@ -518,7 +610,8 @@ export function parseData(raw: string): Data {
           !Number.isSafeInteger(r.computers) ||
           r.computers < 0 ||
           r.computers > r.seats ||
-          typeof r.screen !== 'boolean',
+          typeof r.screen !== 'boolean' ||
+          !optionalStrings(r.features, 60),
       ) ||
       new Set(data.rooms.map((r) => roomKey(r.name))).size !== data.rooms.length)
   )
@@ -530,6 +623,61 @@ export function parseData(raw: string): Data {
   }
   validateExceptions(data);
   return data;
+}
+
+function validatePlan(data: Data): void {
+  const bad = (message: string): never => {
+    throw new Error(message);
+  };
+  if (data.settings !== undefined) {
+    const s = data.settings;
+    if (
+      !s ||
+      !count(s.hoursPerCredit, 10, 60) ||
+      !count(s.maxPairsPerWeek, 1, 36) ||
+      !count(s.maxPairsPerDay, 1, 6) ||
+      typeof s.saturday !== 'boolean'
+    )
+      bad('Проверьте нормы учебного плана');
+  }
+  if (data.plan === undefined) return;
+  if (!Array.isArray(data.plan) || data.plan.length > 2000) bad('Проверьте учебный план');
+  const ids = new Set<string>();
+  for (const item of data.plan) {
+    if (
+      !item ||
+      !string(item.id, 100) ||
+      ids.has(item.id) ||
+      !data.subjects.some((s) => s.id === item.subjectId) ||
+      !Array.isArray(item.groupIds) ||
+      !item.groupIds.length ||
+      new Set(item.groupIds).size !== item.groupIds.length ||
+      item.groupIds.some((id) => !data.groups.some((g) => g.id === id)) ||
+      !count(item.credits, 1, 60) ||
+      !count(item.weeks, 1, 30) ||
+      (item.semester !== undefined && !count(item.semester, 1, 16)) ||
+      (item.morning !== undefined && typeof item.morning !== 'boolean') ||
+      !item.hours ||
+      typeof item.hours !== 'object' ||
+      Object.entries(item.hours).some(
+        ([type, hours]) => !TYPES.includes(type as LessonType) || !count(hours, 0, 1000),
+      ) ||
+      Object.entries(item.teachers ?? {}).some(
+        ([type, id]) =>
+          !TYPES.includes(type as LessonType) || !data.teachers.some((t) => t.id === id),
+      ) ||
+      Object.entries(item.needs ?? {}).some(
+        ([type, need]) =>
+          !TYPES.includes(type as LessonType) ||
+          !need ||
+          (need.computers !== undefined && typeof need.computers !== 'boolean') ||
+          (need.screen !== undefined && typeof need.screen !== 'boolean') ||
+          !optionalStrings(need.features, 60),
+      )
+    )
+      bad('Проверьте учебный план');
+    ids.add(item.id);
+  }
 }
 
 export function dateKey(date: Date): string {

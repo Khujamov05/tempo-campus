@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import appSource from './App.tsx?raw';
 import cloudSource from './CloudApp.tsx?raw';
 import workflowSource from './Workflow.tsx?raw';
+import plannerSource from './Planner.tsx?raw';
+import hintsSource from './Hints.tsx?raw';
+import schedulerSource from './scheduler.ts?raw';
 import { formatDate, loadLanguage, translate, translateMessage } from './i18n-core';
 import translations from './translations.json';
 import { DAYS, SHORT_DAYS, TYPES, FREQUENCIES } from './model';
@@ -25,8 +28,13 @@ describe('languages', () => {
   });
   it('has Uzbek and English translations for every static interface key', () => {
     const keys = [
-      ...[appSource, cloudSource, workflowSource].join('\n').matchAll(/\bt\(\s*'([^']+)'/g),
-    ].map((match) => match[1]);
+      ...[appSource, cloudSource, workflowSource, plannerSource, hintsSource]
+        .join('\n')
+        .matchAll(/\bt\(\s*'([^']+)'/g),
+      // Сообщения генератора и подсказок переводятся при показе.
+      ...schedulerSource.matchAll(/(?:key|reason): '([^']+)'/g),
+      ...schedulerSource.matchAll(/\? '([^']*[А-Яа-яЁё][^']*)'\s*: '([^']*[А-Яа-яЁё][^']*)'/g),
+    ].flatMap((match) => match.slice(1).filter(Boolean));
     for (const key of [...keys, ...DAYS, ...SHORT_DAYS, ...TYPES, ...Object.values(FREQUENCIES)]) {
       expect(Object.hasOwn(translations, key), key).toBe(true);
       expect(translate('en', key), key).not.toMatch(/[А-Яа-яЁё]/);

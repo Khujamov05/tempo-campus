@@ -1,4 +1,6 @@
 import CampusRooms from './CampusRooms';
+import MoveHints from './Hints';
+import Planner from './Planner';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowDownToLine,
@@ -30,6 +32,8 @@ import {
   X,
   GitPullRequest,
   History,
+  Wand2,
+  Lock,
 } from 'lucide-react';
 import {
   DAYS,
@@ -77,7 +81,15 @@ import { useI18n, languageNames, type Language } from './i18n';
 import { accountLessons, defaultScope, type Profile } from './access';
 
 type Page =
-  'schedule' | 'subjects' | 'teachers' | 'settings' | 'requests' | 'history' | 'today' | 'campus';
+  | 'schedule'
+  | 'subjects'
+  | 'teachers'
+  | 'settings'
+  | 'requests'
+  | 'history'
+  | 'today'
+  | 'campus'
+  | 'plan';
 type ModalState =
   | { type: 'lesson'; lesson?: Lesson; slot?: Pick<Lesson, 'day' | 'start' | 'end'> }
   | { type: 'subject' }
@@ -96,6 +108,7 @@ const PAGES: Record<Page, string> = {
   history: 'История изменений',
   today: 'Сегодня',
   campus: 'Аудитории',
+  plan: 'Учебный план',
 };
 
 export function Modal({
@@ -163,6 +176,7 @@ function LessonForm({
   onSave,
   onDelete,
   onClose,
+  onApplyData,
 }: {
   lesson?: Lesson;
   slot?: Pick<Lesson, 'day' | 'start' | 'end'>;
@@ -171,6 +185,7 @@ function LessonForm({
   onSave: (lesson: Lesson) => void;
   onDelete: (id: string) => void;
   onClose: () => void;
+  onApplyData: (next: Data, message: string) => void;
 }) {
   const { t } = useI18n();
   const translateType = t;
@@ -218,6 +233,18 @@ function LessonForm({
       onClose={onClose}
     >
       <form onSubmit={submit} className="form">
+        {lesson && data.lessons.some((l) => l.id === lesson.id) && (
+          <MoveHints data={data} lesson={lesson} onApply={onApplyData} />
+        )}
+        <label className="lock-toggle">
+          <input
+            type="checkbox"
+            checked={!!draft.locked}
+            onChange={(e) => set('locked', e.target.checked || undefined)}
+          />
+          {t('Закрепить: генератор не будет переставлять эту пару')}
+          {draft.planId && <span className="plan-badge">{t('из учебного плана')}</span>}
+        </label>
         <label>
           {t('Предмет')}{' '}
           <select
@@ -617,6 +644,16 @@ function LessonCard({
         <span className="lesson-type" title={t(lesson.type)}>
           {lesson.type === 'Лабораторная' ? t('Лаб.') : t(lesson.type)}
         </span>
+        {lesson.frequency !== 'every' && (
+          <span className="lesson-flag" title={t(FREQUENCIES[lesson.frequency])}>
+            {t(lesson.frequency === 'odd' ? 'нечёт.' : 'чёт.')}
+          </span>
+        )}
+        {lesson.locked && (
+          <span className="lesson-flag" title={t('Закреплено')}>
+            <Lock size={10} aria-label={t('Закреплено')} />
+          </span>
+        )}
       </div>
       <h3>{subject.name}</h3>
       {groupName && <strong>{groupName}</strong>}
@@ -923,6 +960,7 @@ export default function App({
           {(
             [
               { id: 'schedule', icon: CalendarDays },
+              ...(cloud?.profile.role === 'student' ? [] : [{ id: 'plan' as const, icon: Wand2 }]),
               { id: 'campus', icon: MapPin },
               { id: 'subjects', icon: BookOpen },
               { id: 'teachers', icon: UsersRound },
@@ -1079,6 +1117,18 @@ export default function App({
           )}
           {cloud && (page === 'requests' || page === 'history') && cloud.workflow(page)}
           {page === 'campus' && <CampusRooms data={data} editable={canEdit} save={persist} />}
+          {page === 'plan' && (
+            <Planner
+              data={data}
+              editable={canEdit}
+              save={persist}
+              profile={cloud?.profile}
+              onGenerated={(message) => {
+                navigate('schedule');
+                notify(message);
+              }}
+            />
+          )}
           {page === 'today' && (
             <section className="today-view">
               <span className="eyebrow">{t('ВАШ ДЕНЬ')}</span>
@@ -1153,7 +1203,7 @@ export default function App({
           )}
           <section
             className="page-heading"
-            hidden={['requests', 'history', 'today', 'campus'].includes(page)}
+            hidden={['requests', 'history', 'today', 'campus', 'plan'].includes(page)}
           >
             <div>
               <div className="eyebrow">
@@ -1860,9 +1910,24 @@ export default function App({
             {groupNames(modal.lesson, data)} · {modal.lesson.room}
           </p>
           <p>
-            {modal.lesson.start}–{modal.lesson.end} · {t(modal.lesson.type)}
+            {t(DAYS[modal.lesson.day])}, {modal.lesson.start}–{modal.lesson.end} ·{' '}
+            {t(modal.lesson.type)} · {t(FREQUENCIES[modal.lesson.frequency])}
           </p>
           <p>{modal.lesson.note}</p>
+          {cloud?.profile.role === 'teacher' && (
+            <div className="modal-actions">
+              <button
+                className="button primary"
+                onClick={() => {
+                  setModal(null);
+                  navigate('requests');
+                }}
+              >
+                <GitPullRequest size={16} />
+                {t('Предложить перенос или отмену')}
+              </button>
+            </div>
+          )}
         </Modal>
       )}
       {modal?.type === 'lesson' && canEdit && (
@@ -1874,6 +1939,11 @@ export default function App({
           onSave={saveLesson}
           onDelete={deleteLesson}
           onClose={() => setModal(null)}
+          onApplyData={(next, message) => {
+            persist(next);
+            setModal(null);
+            notify(message);
+          }}
         />
       )}
       {(modal?.type === 'subject' || modal?.type === 'teacher' || modal?.type === 'group') && (
